@@ -1,58 +1,111 @@
 package com.pilotes.pilotes_app.dto;
 
-
 import java.io.Serializable;
 import java.util.List;
 
+/**
+ * Data Transfer Object that represents a user in API responses.
+ *
+ * <p>Includes the user's basic information and the full list of their orders.
+ * Implements {@link Serializable} to support potential caching scenarios.</p>
+ *
+ * @author Pilotes Team
+ */
+public class UserDTO implements Serializable {
 
-public class UserDTO implements Serializable{
+    /** Serial version UID for serialization compatibility. */
+    private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
+    /** Unique identifier of the user. */
+    private Long id;
 
-	private Long id;
+    /** Full name of the user. */
+    private String name;
 
-	private String name;
-	
-	private String phone;
-	
-	private List<OrderDTO> orders;
+    /** Contact phone number of the user. */
+    private String phone;
 
+    /** List of orders associated with this user. */
+    private List<OrderDTO> orders;
 
-	public Long getId() {
-		return id;
-	}
+    /**
+     * Returns the user identifier.
+     *
+     * @return the user id
+     */
+    public Long getId() {
+        return id;
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    /**
+     * Sets the user identifier.
+     *
+     * @param id the user id to set
+     */
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getName() {
-		return name;
-	}
+    /**
+     * Returns the full name of the user.
+     *
+     * @return the user name
+     */
+    public String getName() {
+        return name;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    /**
+     * Sets the full name of the user.
+     *
+     * @param name the user name to set
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public String getPhone() {
-		return phone;
-	}
+    /**
+     * Returns the phone number of the user.
+     *
+     * @return the phone number
+     */
+    public String getPhone() {
+        return phone;
+    }
 
-	public void setPhone(String phone) {
-		this.phone = phone;
-	}
+    /**
+     * Sets the phone number of the user.
+     *
+     * @param phone the phone number to set
+     */
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
 
-	public static long getSerialversionuid() {
-		return serialVersionUID;
-	}
+    /**
+     * Returns the serial version UID used for serialization.
+     *
+     * @return the serialVersionUID constant
+     */
+    public static long getSerialversionuid() {
+        return serialVersionUID;
+    }
 
-	public List<OrderDTO> getOrders() {
-		return orders;
-	}
+    /**
+     * Returns the list of orders belonging to this user.
+     *
+     * @return list of {@link OrderDTO}
+     */
+    public List<OrderDTO> getOrders() {
+        return orders;
+    }
 
-	public void setOrders(List<OrderDTO> orders) {
-		this.orders = orders;
-	}
-
-	
+    /**
+     * Sets the list of orders belonging to this user.
+     *
+     * @param orders the orders to set
+     */
+    public void setOrders(List<OrderDTO> orders) {
+        this.orders = orders;
+    }
 }
